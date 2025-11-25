@@ -1,81 +1,126 @@
-🎨 MLP-MNIST: Deep Learning from Scratch with Keras
+# 🎨 MLP-MNIST
+> Deep Learning from Scratch with Keras
 
-Classification & Regression with a Multilayer Perceptron (MLP)
+Hi! This project is part of my learning journey in deep learning, where I explore how Multilayer Perceptrons (MLPs) can solve both **classification** and **regression** tasks using the classic MNIST handwritten digits dataset.
 
-This project demonstrates how to build, train, and evaluate Multilayer Perceptron (MLP) models using the MNIST handwritten digits dataset.
-Two approaches are implemented:
-	•	🔢 Classification — Predict the digit (0–9)
-	•	📈 Regression — Predict a continuous numeric value from the image
+Please read this `README` before diving into the notebook — it will give you a clear idea of what the project includes and what you can expect to learn.
 
-The notebook includes data preparation, visualization, model training with callbacks, performance evaluation, and prediction examples.
+---
 
-⸻
+## 🧩 The Problem
 
-🚀 Features
-	•	MinMax (0–1) normalization of images
-	•	Flattening 28×28 images for dense networks
-	•	Interactive image viewer using ipywidgets
-	•	Keras Sequential API for model construction
-	•	Professional training setup:
-	•	EarlyStopping
-	•	ModelCheckpoint
-	•	Metrics: Accuracy, Loss, MAE, Classification Report
-	•	Full comparison between classification vs. regression MLPs
-⸻
+The goal is to understand how a simple fully connected neural network (MLP) can extract meaningful patterns from images, even without using convolutional layers.
 
-📊 Results
+Two tasks are implemented:
 
-🧠 Classification Model
-	•	Final accuracy: ≈ 95%
-	•	Strong performance across all digit classes
-	•	Stable learning thanks to callback configuration
+### 🔢 Classification  
+Predict the digit (0–9) shown in the image.
 
-📈 Regression Model
-	•	Mean Absolute Error (MAE): ≈ 0.55
-	•	Learns meaningful patterns, but less precise than classification (as expected)
+### 📈 Regression  
+Predict a continuous numeric value derived from the image (a more challenging and less traditional use of MNIST).
 
-⸻
+This allows you to compare how the same architecture behaves under two different learning objectives.
 
-🧰 Technologies Used
-	•	Python 3
-	•	TensorFlow / Keras
-	•	Scikit-learn
-	•	NumPy
-	•	Matplotlib
-	•	ipywidgets
+---
 
-⸻
+## 📁 About the Data
 
-🧠 What You Learn
-	•	How to preprocess image data for dense networks
-	•	How to build and train Keras models
-	•	Difference between classification and regression in deep learning
-	•	How to evaluate models professionally
-	•	How to visualize predictions
-	•	Good practices with callbacks and validation splits
+The project uses the **MNIST dataset**, which contains:
 
-⸻
+- 70,000 grayscale images  
+- Resolution: 28×28 pixels  
+- Digits: 0 through 9  
+- Format: images + labels
 
-📷 Prediction Examples
+The data is loaded directly using `tensorflow.keras.datasets.mnist`.
 
-Classification
+Both tasks share the same preprocessing:
 
-Image → probability vector (10 classes) → predicted digit.
+- **MinMax normalization (0–1)**
+- **Flattening** images into 784 features
+- **Optional interactive image viewer** powered by `ipywidgets`
 
-Regression
+---
 
-Image → continuous value output (e.g., 6.74) → can be rounded to the nearest digit.
+## ⚙️ Technical Aspects
 
-⸻
+You will see end-to-end model development:
 
-🏁 Conclusion
+### 🛠️ Model Building
+- Implemented using **Keras Sequential API**
+- Dense + ReLU layers
+- Softmax (classification) / Linear (regression)
 
-This repository provides a clear and practical introduction to using MLPs for image tasks with Keras.
-It is ideal for beginners, students, or anyone wanting to learn how to implement deep learning models from scratch.
+### 📚 Training Setup
+- `EarlyStopping` for optimal generalization  
+- `ModelCheckpoint` to save best weights  
+- Metrics:
+  - Accuracy & Loss
+  - MAE (for regression)
+  - Classification Report
 
-⸻
+### 📊 Visualizations
+- Training curves
+- Sample predictions
+- Error analysis
 
-✨ Author
+---
 
-Juan Manuel Ordoñez Fajardo
+## 💡 Technologies Used
+
+| Category | Technology |
+|----------|------------|
+| **Language** | Python 3 |
+| **Deep Learning** | TensorFlow / Keras |
+| **ML Utilities** | Scikit-learn |
+| **Math & Data** | NumPy |
+| **Visualization** | Matplotlib |
+| **Interactivity** | ipywidgets |
+
+---
+
+## 📈 Results Summary
+
+### 🧠 Classification MLP
+- ~95% accuracy
+- Clean learning curves thanks to callbacks
+- Solid performance across classes
+
+### 📉 Regression MLP
+- MAE ≈ 0.55  
+- Captures digit-related patterns, though less precise (expected for regression)
+
+---
+
+## 🚀 What You Learn
+
+- How to prepare image data for dense neural networks  
+- How to build and train Keras models  
+- Differences between regression vs. classification  
+- How to evaluate and visualize deep learning models  
+- Good practices for callbacks, validation, and monitoring  
+- How MLPs behave on vision tasks
+
+---
+
+## 📷 Prediction Examples
+
+**Classification:**  
+Image → 10-dim probability vector → predicted digit.
+
+**Regression:**  
+Image → continuous output (example: 6.74) → can be rounded to nearest integer.
+
+---
+
+## 🏁 Conclusion
+
+This repository is a friendly and practical introduction to deep learning with MLPs.  
+Perfect for students, beginners, or anyone experimenting with TensorFlow for the first time.
+
+---
+
+## ✨ Author
+
+**Juan Manuel Ordoñez Fajardo**  
 Educational project to strengthen deep learning skills 👨‍💻🔥
